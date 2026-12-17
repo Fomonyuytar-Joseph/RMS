@@ -4,12 +4,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.router import router as auth_router
 from app.core.database import get_db
+from app.users.router import router as users_router
 
 app = FastAPI(title="Faculty Results")
 
 app.include_router(auth_router)
 
 app.include_router(auth_router)
+
+app.include_router(users_router)
 
 
 @app.get("/health")

@@ -27,6 +27,15 @@ def upgrade() -> None:
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('name')
     )
+
+    roles = sa.table("roles", sa.column("name", sa.String))
+    op.bulk_insert(roles, [
+        {"name": "LECTURER"},
+        {"name": "HOD"},
+        {"name": "DEAN"},
+        {"name": "SUPPORT_STAFF"},
+        {"name": "ADMIN"},
+    ])
     # ### end Alembic commands ###
 
 

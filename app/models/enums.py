@@ -11,7 +11,7 @@ class RoleName(str, Enum):
 
 class ScopeType(str, Enum):
     DEPARTMENT = "DEPARTMENT"  # scope_id = the department
-    FACULTY = "FACULTY"        # scope_id is empty: the whole faculty
+    FACULTY = "FACULTY"  # scope_id is empty: the whole faculty
 
 
 def in_list(column: str, enum_cls: type[Enum]) -> str:
